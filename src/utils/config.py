@@ -28,7 +28,7 @@ class ConfigManager:
             "ffmpeg_path": self._auto_find_ffmpeg(),
             "default_quality": "1080p",
             "proxy_url": "",
-            "cookies_browser": "none",
+            "cookies_browser": "safari" if platform.system() == "Darwin" else "none",
             "low_power_mode": False,
             "max_retries": 10,
             "concurrent_fragments": 4,
@@ -76,7 +76,7 @@ class ConfigManager:
                 
                 # 如果版本过旧，强制覆盖某些关键默认值
                 if raw.get("_version", 0) < 8:
-                    raw["cookies_browser"] = "none"
+                    raw["cookies_browser"] = "safari" if platform.system() == "Darwin" else "none"
                     if not raw.get("ffmpeg_path"):
                         raw["ffmpeg_path"] = self._auto_find_ffmpeg()
 

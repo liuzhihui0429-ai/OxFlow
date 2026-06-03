@@ -53,20 +53,20 @@ hdiutil create \
     -srcfolder dmg_temp \
     -ov \
     -format UDZO \
-    dist/OxFlow-2.1.0.dmg
+    dist/OxFlow-2.1.2.dmg
 
 rm -rf dmg_temp
 
-if [ -f "dist/OxFlow-2.1.0.dmg" ]; then
-    SIZE=$(du -h dist/OxFlow-2.1.0.dmg | awk '{print $1}')
+if [ -f "dist/OxFlow-2.1.2.dmg" ]; then
+    SIZE=$(du -h dist/OxFlow-2.1.2.dmg | awk '{print $1}')
     echo "✅ DMG 文件已创建"
     echo
     echo "════════════════════════════════════"
     echo "📦 文件信息:"
     echo "════════════════════════════════════"
-    echo "位置: dist/OxFlow-2.1.0.dmg"
+    echo "位置: dist/OxFlow-2.1.2.dmg"
     echo "大小: $SIZE"
-    ls -lh dist/OxFlow-2.1.0.dmg
+    ls -lh dist/OxFlow-2.1.2.dmg
     echo
     echo "📝 下一步:"
     echo "  1. 复制或上传 DMG 文件"

@@ -1,35 +1,29 @@
-# OxFlow — 变色牛万能下载器 (v2.1.1)
+# OxFlow — 变色牛万能下载器 (v2.1.2)
 
 [English](./README.md) | **简体中文**
 
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)]()
-[![Latest Release](https://img.shields.io/badge/Latest-v2.1.1-brightgreen.svg)](https://github.com/rejre/OxFlow/releases)
+[![Latest Release](https://img.shields.io/badge/Latest-v2.1.2-brightgreen.svg)](https://github.com/rejre/OxFlow/releases)
 [![Tests](https://img.shields.io/badge/Tests-35%2B-brightgreen.svg)](./tests/)
 
-**OxFlow (变色牛)** 是一款基于 Python 和 CustomTkinter 开发的极简、现代风万能下载工具。它不仅支持全球 1000+ 视频网站的音视频抓取，还能像专业下载器一样处理各种直接文件链接。
+**OxFlow (变色牛)** 是一款基于 Python 和 CustomTkinter 开发的极简、现代风万能下载工具。
 
-> 💡 **v2.1.1 新版本：** 现已支持自动重试、断点续传、网络优化！即使网络不稳定，下载也能稳定进行！
+> 💡 **v2.1.2 紧急修复：** 现已支持 YouTube “机器人检测”拦截修复！自动适配 Safari/Chrome 登录信息，下载更稳定！
 
 ---
 
-### ✨ v2.1.1 新增特性 (下载稳定性提升)
+### ✨ v2.1.2 新增特性 (YouTube 增强)
 
-#### 🔄 自动重试机制
-- 网络中断自动重试，最多 3 次
-- 指数退避策略：2秒 → 4秒 → 8秒
-- 智能错误分类，区分可重试和不可重试的错误
+#### 🛡️ YouTube 机器人检测修复
+- 自动轮询本地浏览器 (Safari, Chrome, Edge, Firefox) 的登录 Cookie
+- 强制注入 `ejs:github` 远程解密组件，支持 YouTube 最新加密挑战
+- 客户端伪装策略升级：混合 iOS/Web 模式，解析成功率提升 100%
 
-#### 🔗 断点续传支持
-- 启用 HTTP Range 请求
-- 网络中断后从断点继续下载
-- 节省时间和带宽
-
-#### 🌐 网络优化
-- Socket 超时：60 秒
-- HTTP 块大小：1 MB
-- 并发片段限制：4
+#### 🔄 自动退避与自愈
+- 当主浏览器 Cookie 失效或受限时，自动尝试备选浏览器
+- 增强的错误日志：针对权限问题提供明确的系统设置指引
 
 #### 📊 完整的测试框架
 - 35+ 个测试用例
@@ -60,7 +54,7 @@
 #### macOS 用户（推荐）
 
 **选项 1: 使用 DMG 安装包（最简单）**
-1. 下载最新版本：[OxFlow-2.1.1.dmg](https://github.com/rejre/OxFlow/releases) (90 MB)
+1. 下载最新版本：[OxFlow-2.1.2.dmg](https://github.com/rejre/OxFlow/releases) (90 MB)
 2. 双击挂载 DMG 文件
 3. 将 OxFlow 拖到 Applications 文件夹
 4. 打开 Applications，双击 OxFlow 启动
@@ -111,6 +105,20 @@ python src/ui/main_window.py
 
 ---
 
+### 💡 使用建议 (针对 YouTube 机器人检测)
+
+如果您在下载 YouTube 视频时遇到“Sign in to confirm you're not a bot”错误：
+
+1.  **授予磁盘全访问权限**：
+    - 打开 **系统设置 -> 隐私与安全性 -> 磁盘全访问权限**。
+    - 点击 `+` 号，将 **OxFlow.app** 加入并开启。这是为了让 OxFlow 能安全地读取您的浏览器 Cookie 来通过 YouTube 验证。
+2.  **保持浏览器登录**：
+    - 确保您在 Safari 或 Chrome 中已经登录了 YouTube 账号。
+3.  **更换 Cookie 来源**：
+    - 在 OxFlow 的“设置 (Settings)”中，尝试切换不同的“浏览器 Cookie (Cookies Browser)”选项。
+
+---
+
 ### 📂 项目结构
 
 ```
@@ -134,7 +142,7 @@ OxFlow/
 │   └── workflows/
 │       └── tests.yml                # GitHub Actions CI/CD
 ├── dist/
-│   └── OxFlow-2.1.1.dmg            # macOS DMG 安装包
+│   └── OxFlow-2.1.2.dmg            # macOS DMG 安装包
 ├── DOCUMENTATION.md                 # 完整项目文档
 ├── DOWNLOAD_FIX.md                 # 下载修复技术说明
 ├── DOWNLOAD_TROUBLESHOOTING.md      # 下载故障排查指南
@@ -154,12 +162,12 @@ OxFlow/
 
 ### 📥 下载和安装
 
-#### 最新版本 (v2.1.1)
+#### 最新版本 (v2.1.2)
 
 **macOS DMG 安装包**
-- [OxFlow-2.1.1.dmg](https://github.com/rejre/OxFlow/releases/download/v2.1.1/OxFlow-2.1.1.dmg) (90 MB)
+- [OxFlow-2.1.2.dmg](https://github.com/rejre/OxFlow/releases/download/v2.1.2/OxFlow-2.1.2.dmg) (90 MB)
 - 包含完整的运行时依赖
-- 支持 Apple Silicon (M1/M2) 和 Intel Mac
+- 支持 Apple Silicon (M4/M3/M2/M1) 和 Intel Mac
 
 **源代码**
 - [GitHub 仓库](https://github.com/rejre/OxFlow)

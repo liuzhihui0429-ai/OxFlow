@@ -9,7 +9,7 @@ long_description = (this_directory / "README.md").read_text(encoding="utf-8")
 
 setup(
     name="oxflow",
-    version="2.1.0",
+    version='2.1.2',
     author="rejre",
     description="OxFlow (变色牛) - 极简现代风万能下载工具",
     long_description=long_description,
@@ -40,10 +40,10 @@ setup(
     python_requires=">=3.10",
     install_requires=[
         "customtkinter>=5.2.0,<6.0.0",
-        "yt-dlp>=2024.3.0,<2025.0.0",
-        "psutil>=5.9.0,<6.0.0",
+        "yt-dlp>=2026.3.17,<2027.0.0",
+        "psutil>=5.9.0,<8.0.0",
         "requests>=2.31.0,<3.0.0",
-        "Pillow>=10.0.0,<11.0.0",
+        "Pillow>=10.0.0,<13.0.0",
     ],
     extras_require={
         "dev": [

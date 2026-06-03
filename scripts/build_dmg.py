@@ -14,7 +14,7 @@ from datetime import datetime
 
 # 配置
 PROJECT_NAME = "OxFlow"
-PROJECT_VERSION = "2.1.0"
+PROJECT_VERSION = "2.1.2"
 APP_NAME = "OxFlow"
 MAIN_SCRIPT = "src/ui/main_window.py"
 ICON_FILE = "icon.png"

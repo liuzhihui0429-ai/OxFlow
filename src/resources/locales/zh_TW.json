@@ -1,7 +1,7 @@
 {
     "title": "ChameleonDownloader — 變色龍下載器",
     "brand": "Chameleon",
-    "version": "v2.1",
+    "version": "v2.1.2",
     "placeholder": "粘貼視頻或文件鏈接...",
     "analyze": "解析鏈接",
     "parsing": "正在分析...",

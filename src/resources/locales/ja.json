@@ -1,7 +1,7 @@
 {
     "title": "ChameleonDownloader",
     "brand": "Chameleon",
-    "version": "v2.1",
+    "version": "v2.1.2",
     "placeholder": "動画またはファイルのリンクを貼り付け...",
     "analyze": "解析する",
     "parsing": "解析中...",

@@ -58,7 +58,7 @@ build_app() {
     
     python3 -m PyInstaller \
         --name OxFlow \
-        --onefile \
+        --onedir \
         --windowed \
         --icon icon.png \
         --add-data "src/utils:utils" \
@@ -70,7 +70,6 @@ build_app() {
         --hidden-import requests \
         --hidden-import psutil \
         --osx-bundle-identifier com.oxflow.app \
-        --target-architecture universal2 \
         src/ui/main_window.py
     
     if [ -d "dist/OxFlow.app" ]; then
@@ -87,7 +86,7 @@ create_dmg() {
     echo -e "${BLUE}[4/5]${NC} 创建 DMG 安装文件..."
     
     DMG_TEMP="dmg_temp"
-    DMG_NAME="OxFlow-2.1.0.dmg"
+    DMG_NAME="OxFlow-2.1.2.dmg"
     
     # 创建临时目录
     rm -rf "$DMG_TEMP"
@@ -131,7 +130,7 @@ finish() {
     echo -e "${GREEN}╚════════════════════════════════════════╝${NC}"
     echo
     echo -e "${YELLOW}📦 输出文件:${NC}"
-    echo "   dist/OxFlow-2.1.0.dmg"
+    echo "   dist/OxFlow-2.1.2.dmg"
     echo
     echo -e "${YELLOW}📝 使用说明:${NC}"
     echo "   1. 双击 DMG 文件以挂载"

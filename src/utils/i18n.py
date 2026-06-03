@@ -11,7 +11,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 DEFAULT_LANG = "en"
-DEFAULT_VERSION = "v2.1"
+DEFAULT_VERSION = "v2.1.2"
 
 class I18nManager:
     def __init__(self, lang: str = "en"):
